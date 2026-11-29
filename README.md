@@ -19,11 +19,13 @@ The two tree models did about the same. The app uses Gradient Boosting because t
 
 ## What's in the notebook
 
-1. **Cleaning.** Kept houses for sale only, converted "10 Marla", "1 Kanal" and "200 Sq. Yd." into square feet, removed about 6,000 duplicate listings and rows with 0 bedrooms or bathrooms, and dropped the most extreme 1% of prices per square foot.
-2. **Exploration.** Price distribution, price per square foot by city, area vs price, and the most expensive areas in Lahore.
-3. **Features.** Area, bedrooms, bathrooms, latitude, longitude and city (one-hot encoded). The price is log-transformed because it is very skewed.
-4. **Models.** A simple baseline, Linear Regression, a Random Forest tuned with Grid Search and K-Fold cross-validation, and Gradient Boosting, all scored with MAE, RMSE, MAPE and R².
-5. **Saving.** The final model and a table of area coordinates are saved in `models/` for the app.
+Most of the work went into cleaning. I kept houses for sale only and turned sizes like "10 Marla", "1 Kanal" and "200 Sq. Yd." into square feet. About 6,000 listings were duplicates, and some had 0 bedrooms or bathrooms, so those went. I also dropped the most extreme 1% of prices per square foot, because many of them looked like typos.
+
+Then come the charts: how prices are spread, price per square foot in each city, area against price, and the priciest areas of Lahore.
+
+The models get six inputs: area, bedrooms, bathrooms, latitude, longitude and city. Prices are very skewed, so the models predict the log of the price. I compared a simple baseline, Linear Regression, a Random Forest tuned with Grid Search and 5-fold cross-validation, and Gradient Boosting, using MAE, RMSE, MAPE and R².
+
+The final model and a table of area coordinates are saved in `models/` for the app.
 
 ![Most expensive areas in Lahore](images/lahore_top_areas.png)
 
@@ -56,7 +58,7 @@ Pakistan-House-Price-Prediction/
 
 ## Limitations
 
-- These are **asking prices from 2022**, not final sale prices, and the market has moved since then.
+- These are asking prices from 2022, not final sale prices, and the market has moved since then.
 - Islamabad (487 houses) and Peshawar (87 houses) have far fewer listings than Lahore, so predictions there are rougher.
 - Location is given to the model as the average coordinates of a society, so two houses in different blocks of the same society look the same to it.
 
